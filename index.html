@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>登记证影像审核</title>
+<style>
+:root{--ink:#172940;--muted:#60728a;--line:#dce5ef;--paper:#fff;--bg:#f2f6fa;--blue:#1759bd;--blue-bg:#eaf2ff;--green:#18744f;--green-bg:#eaf7ef;--gold:#855706;--gold-bg:#fff5df;--red:#9b2727;--red-bg:#fceded;--radius:15px}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;font-size:15px;line-height:1.55}button,input,select{font:inherit}button,select{cursor:pointer}button:disabled{cursor:default;opacity:.46}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #76acff;outline-offset:3px}button{min-height:41px;border-radius:9px;border:1px solid var(--line);background:#fff;color:var(--ink);padding:8px 15px;font-weight:650}button:not(:disabled):hover{border-color:#8dacd4;background:#f7faff}button.primary{background:var(--blue);border-color:var(--blue);color:white}button.primary:not(:disabled):hover{background:#104eab}button.link{padding:5px 0;min-height:auto;border:0;color:var(--blue);background:transparent}button.small{padding:5px 10px;min-height:34px;font-size:13px}button.icon{padding:4px 8px;min-height:30px;border:0;background:transparent;color:var(--muted);font-size:19px}select{max-width:100%;min-height:39px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);padding:5px 9px}
+.shell{max-width:1270px;margin:auto;padding:0 32px}.bar{background:#10233a;color:#fff}.bar .shell{display:flex;align-items:center;justify-content:space-between;min-height:67px;gap:12px}.brand{display:flex;align-items:center;gap:11px;font-weight:720;font-size:17px;letter-spacing:.04em}.brand-icon{width:31px;height:31px;border-radius:8px;background:#285d9a;display:grid;place-items:center}.bar-note{font-size:13px;color:#c1d1e3}.nav{display:flex;align-items:center;gap:12px;min-height:70px;border-bottom:1px solid var(--line);margin-bottom:24px}.step{background:none;border:0;display:inline-flex;align-items:center;gap:8px;font-weight:650;color:var(--muted);padding:6px 4px}.step:disabled{opacity:.66}.step.active{color:var(--blue)}.step b{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#e4ecf5;font-size:13px}.step.active b{color:#fff;background:var(--blue)}.nav-sep{width:31px;height:1px;background:#c9d5e3}.heading{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;margin:0 0 19px}h1,h2,h3,p{margin:0}h1{font-size:33px;line-height:1.18;letter-spacing:-.035em}h2{font-size:19px;line-height:1.3}h3{font-size:15px}.heading p{margin-top:7px;color:var(--muted);font-size:14px}.pill{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:3px 9px;background:var(--blue-bg);color:var(--blue);font-weight:680;font-size:12px;white-space:nowrap}.pill.pass{background:var(--green-bg);color:var(--green)}.pill.review{background:var(--gold-bg);color:var(--gold)}.pill.reject{background:var(--red-bg);color:var(--red)}.muted{color:var(--muted);font-size:13px}.mono,code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;font-variant-numeric:tabular-nums}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{min-width:0;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:17px 19px}.title-row{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-bottom:10px}.title-row div>p{margin-top:3px}.demo-line{display:flex;align-items:center;flex-wrap:wrap;gap:11px;margin-bottom:17px;padding:12px 15px;border-radius:11px;background:#e7eff9}.demo-line strong{font-size:14px}.demo-line .muted{margin-right:auto}.upload{min-height:281px}.drop{width:100%;min-height:126px;display:grid;place-items:center;align-content:center;gap:4px;border:1px dashed #a9bdd5;border-radius:11px;background:#f8fbff;color:var(--blue);text-align:center;padding:14px}.drop.hover,.drop:not(:disabled):hover{background:#eaf3ff}.drop svg{width:27px;height:27px;margin-bottom:3px}.drop span{font-size:12px;color:var(--muted);font-weight:500}.file{display:flex;align-items:center;gap:10px;margin-top:9px;border:1px solid var(--line);border-radius:8px;padding:6px}.file img{width:48px;height:32px;object-fit:cover;border-radius:4px;background:#eef4f9}.file .filename{min-width:0;flex:1;font-size:13px;overflow-wrap:anywhere}.file-list{max-height:158px;overflow:auto}.footer{display:flex;justify-content:space-between;align-items:center;gap:13px;margin:17px 0 27px}.actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.error{color:var(--red);margin-top:8px;font-size:14px}.status{margin-bottom:15px;display:flex;gap:14px;align-items:center;padding:12px 15px;border:1px solid var(--line);border-radius:12px;background:white}.status.pass{background:var(--green-bg);border-color:#bcdfcd}.status.review{background:var(--gold-bg);border-color:#ead4a5}.status.reject{background:var(--red-bg);border-color:#f0c8c8}.status strong{white-space:nowrap}.status .explain{font-size:13px;flex:1}.status .pill{background:white}.engine.ocr{border-top:3px solid #5b83b6}.engine.ai{border-top:3px solid #6558ab}.engine h2{font-size:18px}.vin-label{font-size:12px;color:var(--muted)}.vin-value{font-size:clamp(15px,2.15vw,24px);font-weight:750;letter-spacing:.04em;overflow-wrap:anywhere}.vin-value mark{background:#ffe5a7;color:#663c00;border-radius:3px;padding:0 1px}.engine-info{font-size:12px;color:var(--muted);margin-top:6px}.records{display:grid;gap:6px;margin-top:10px}.record{display:flex;justify-content:space-between;align-items:center;gap:5px;background:#f4f7fb;border-radius:7px;padding:6px 8px;font-size:12px}.record .src{color:var(--muted);white-space:nowrap}.record.void{background:var(--gold-bg);color:var(--gold)}details{margin-top:12px;background:#fff;border:1px solid var(--line);border-radius:11px;padding:9px 13px}summary{cursor:pointer;font-size:14px;font-weight:700}.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 13px;margin-top:10px}.fields label{display:grid;gap:3px;font-size:12px;color:var(--muted)}input.text{min-width:0;width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:7px;color:var(--ink);background:white}.review-grid{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);gap:14px}.review-grid .card{padding:14px}.evidence{width:100%;border-radius:9px;min-height:76px;max-height:145px;object-fit:contain;background:#edf3fa;display:block}.evidence.full{max-height:240px}.evidence-title{margin:8px 0 3px;color:var(--muted);font-size:12px}.compare{display:grid;grid-template-columns:42px repeat(17,minmax(0,1fr));align-items:center;gap:2px;margin-top:6px;min-width:0}.compare span{height:25px;display:grid;place-items:center;background:#eef3f9;border-radius:4px;font-size:13px}.compare .idx{color:var(--muted);background:transparent;font-size:10px}.compare .engine-name{font-family:inherit;background:transparent;text-align:left;justify-items:start;font-weight:650;font-size:12px}.compare .diff{color:#704b00;background:#ffdf94;font-weight:800}.segments{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}.segments span{white-space:nowrap;background:#edf4ff;color:#32527c;border-radius:5px;padding:3px 7px;font-size:11px}.rules{display:grid;gap:6px;margin-top:10px}.rule{display:flex;align-items:flex-start;gap:7px;font-size:12px;line-height:1.4}.rule strong{flex:0 0 83px}.rule .pill{font-size:10px;margin-left:auto;padding:1px 5px}.suggest{margin-top:9px;padding:7px 9px;background:#eaf2ff;color:#274a7d;border-radius:7px;font-size:12px}.review-card{margin-top:12px}.review-form{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}.review-form input{margin:0}.review-form label{display:flex;gap:5px;align-items:center;padding:5px 7px;background:#f3f6fa;border-radius:6px;font-size:12px}.review-form label:has(input:disabled){color:var(--muted)}dialog{width:min(900px,95vw);max-height:90vh;border:0;border-radius:14px;padding:17px;box-shadow:0 10px 40px #12243855;color:var(--ink)}dialog::backdrop{background:#122438a0}dialog img{display:block;max-width:100%;max-height:73vh;margin:8px auto 0;object-fit:contain}[hidden]{display:none!important}
+@media(max-width:835px){.shell{padding:0 18px}.heading{align-items:flex-start}.grid,.review-grid{gap:10px}.card{padding:13px}.compare span{font-size:10px}.review-grid{grid-template-columns:1fr}.review-grid .evidence{max-height:145px}}@media(max-width:595px){.grid{grid-template-columns:1fr}.bar-note{font-size:11px}.nav{gap:3px;min-height:57px;margin-bottom:16px}.nav-sep{width:10px}.step{font-size:12px;gap:4px}.step b{width:20px;height:20px}.heading{display:block}.heading h1{font-size:28px}.heading .pill{margin-top:6px}.footer,.status{flex-wrap:wrap}.status .explain{flex-basis:70%}.upload{min-height:auto}.fields{grid-template-columns:1fr}.demo-line .muted{flex-basis:100%}}
+.demo-line select{margin-right:auto}.file{padding:8px}.file img{width:64px;height:76px;object-fit:cover;object-position:50% 45%}.upload:has(.file) .drop{min-height:82px}.upload:has(.file) .drop svg{width:21px;height:21px;margin:0}.vehicle-info{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 18px;margin:0 0 15px;padding:10px 14px;background:#fff;border:1px solid var(--line);border-radius:10px}.vehicle-info dt{font-size:12px;color:var(--muted)}.vehicle-info dd{margin:2px 0 0;font-size:14px;font-weight:650;overflow-wrap:anywhere}.evidence{background:#f1f4f7;object-position:left center}.footer.end{justify-content:flex-end}@media(max-width:595px){.vehicle-info{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<header class="bar"><div class="shell"><div class="brand"><span class="brand-icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8m-8 4h4"/></svg></span>登记证影像审核</div><span class="bar-note">模拟识别</span></div></header>
+<main class="shell" id="app"></main>
+<input id="home-file" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+<input id="registry-file" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden>
+<dialog id="preview"><div class="title-row"><h2 id="preview-title">影像预览</h2><button class="small" id="close-preview">关闭</button></div><img id="preview-image" alt="登记证影像"></dialog>
+<script>
+const YEAR_CODES = 'ABCDEFGHJKLMNPRSTVWXY123456789';
+const VIN_CHARS = /^[0-9A-HJ-NPR-Z]+$/;
+const WEIGHTS = [8,7,6,5,4,3,2,10,0,9,8,7,6,5,4,3,2];
+const LETTER_VALUES = Object.fromEntries([
+  ['ABCDEFGH',1],['JKLMN',1],['P',7],['R',9],['STUVWXYZ',2]
+].flatMap(([letters,start]) => [...letters].map((letter,i) => [letter,start+i])));
+const WMI_DEMO = {
+  LSG:{country:'中国', manufacturer:'上汽通用', brands:['别克','雪佛兰','凯迪拉克'], demoModels:{UL83L:['演示车型']}},
+  WVW:{country:'德国', manufacturer:'大众汽车', brands:['大众']}
+};
+const CONFUSABLES = {O:'0',I:'1',Q:'0',S:'5','5':'S',B:'8','8':'B',Z:'2','2':'Z',G:'6','6':'G',L:'1','1':'L','0':'OQ'};
+const STATUS_NAMES = {pass:'通过',review:'待复核',reject:'退回重识别'};
+const SEGMENTS = [['WMI',0,3],['VDS',3,8],['校验位',8,9],['年份码',9,10],['工厂码',10,11],['顺序号',11,17]];
+
+function normalizeVin(value) {
+  return String(value ?? '').normalize('NFKC').toUpperCase().replace(/[\s\-‐‑‒–—−]/gu,'');
+}
+
+function expectedDigit(vin) {
+  const sum = [...vin].reduce((total,ch,i) => total + (LETTER_VALUES[ch] ?? Number(ch)) * WEIGHTS[i],0);
+  const remainder = sum % 11;
+  return remainder === 10 ? 'X' : String(remainder);
+}
+
+function yearOptions(code, registrationYear) {
+  const index = YEAR_CODES.indexOf(code);
+  if (index < 0) return [];
+  const latest = registrationYear || new Date().getFullYear();
+  const years = [];
+  for (let year = 1980 + index; year <= latest; year += 30) years.push(year);
+  return years;
+}
+
+function validateVin(value, context) {
+  const vin = normalizeVin(value);
+  const hard = [];
+  if (vin.length !== 17) hard.push(`VIN 应为 17 位，本次识别到 ${vin.length} 位`);
+  if (vin && !VIN_CHARS.test(vin)) hard.push(`识别结果含 VIN 禁用字符 ${[...new Set([...vin].filter(ch => !VIN_CHARS.test(ch)))].join('、')}`);
+  if (vin.length === 17 && new Set(vin).size === 1) hard.push('VIN 的 17 位均为同一字符');
+  if (hard.length) return {vin, status:'reject', hard, structural:[], checksum:null};
+
+  const structural = [];
+  const code = vin[9];
+  const years = yearOptions(code,context.registrationYear);
+  let year = null;
+  if (!YEAR_CODES.includes(code)) structural.push(`第 10 位 ${code} 不属于年份码表`);
+  else if (context.productionYear) {
+    const horizon = Math.max(context.registrationYear || 0,context.productionYear+15,1980+YEAR_CODES.indexOf(code));
+    const ranked = yearOptions(code,horizon).sort((a,b) => Math.abs(a-context.productionYear) - Math.abs(b-context.productionYear));
+    if (ranked.length > 1 && Math.abs(ranked[0]-context.productionYear) === Math.abs(ranked[1]-context.productionYear)) structural.push('年份码跨周期，出厂年不足以唯一定位');
+    else {
+      year = ranked[0];
+      if (context.registrationYear && year > context.registrationYear) structural.push(`解码年份 ${year} 晚于首次登记年份 ${context.registrationYear}`);
+      if (Math.abs(year-context.productionYear) >= 3) structural.push(`解码年份 ${year} 与出厂年份 ${context.productionYear} 相差至少 3 年`);
+    }
+  } else if (!years.length) structural.push('年份码无符合首次登记年份的候选');
+  else if (years.length === 1) year = years[0];
+  else structural.push(`年份码有多个候选 ${years.join(' / ')}，需核对出厂年份`);
+  if (!context.registrationYear) structural.push('缺少首次登记年份');
+
+  const wmi = vin.slice(0,3);
+  const maker = WMI_DEMO[wmi];
+  if (!maker) structural.push(`WMI ${wmi} 未命中演示对照表`);
+  else {
+    if (context.brand && !maker.brands.some(brand => context.brand.includes(brand))) structural.push(`WMI ${wmi} 对应 ${maker.manufacturer}，与证照品牌 ${context.brand} 待核对`);
+    if (context.country && maker.country !== context.country) structural.push(`WMI 产地 ${maker.country} 与证照产地 ${context.country} 待核对`);
+    const models = maker.demoModels?.[vin.slice(3,8)];
+    if (context.model && models && !models.includes(context.model)) structural.push(`VIN 对应的车型与登记证所列型号 ${context.model} 不一致`);
+  }
+  if (!context.brand) structural.push('缺少证照品牌，需核对 WMI');
+  if (/[A-Z]/.test(vin.slice(11))) structural.push('末 6 位含字母，需核对原图');
+  const digit = expectedDigit(vin);
+  const checksum = {given:vin[8],expected:digit,match:vin[8] === digit};
+  return {vin,status:structural.length || !checksum.match ? 'review' : 'pass',hard,structural,checksum,year,maker};
+}
+
+function diffPositions(a,b) {
+  return Array.from({length:Math.max(a.length,b.length)},(_,i) => i).filter(i => a[i] !== b[i]);
+}
+
+function searchCorrection(ocr,ai,context) {
+  if (ocr.length !== 17 || ai.length !== 17) return null;
+  const positions = diffPositions(ocr,ai).filter(i => (CONFUSABLES[ocr[i]] || '').includes(ai[i]));
+  if (!positions.length || positions.length > 2) return null;
+  const passing = [];
+  for (let mask = 1; mask < (1 << positions.length); mask++) {
+    const chars = [...ocr];
+    positions.forEach((position,i) => { if (mask & (1 << i)) chars[position] = ai[position]; });
+    const candidate = validateVin(chars.join(''),context);
+    if (candidate.status === 'pass') passing.push(candidate.vin);
+  }
+  return passing.length === 1 ? passing[0] : null;
+}
+
+const SAMPLE_VIN = 'LSGUL83L6HA000138';
+const COMMON = {brand:'别克牌',model:'演示车型',country:'中国',registrationYear:2018,productionYear:2017};
+const SCENES = {
+  review:{name:'识别结果有分歧',ocr:SAMPLE_VIN.slice(0,4)+'1'+SAMPLE_VIN.slice(5),ai:SAMPLE_VIN,context:COMMON,voidConflict:true},
+  pass:{name:'双路识别一致',ocr:SAMPLE_VIN,ai:SAMPLE_VIN,context:COMMON,voidConflict:false},
+  reject:{name:'VIN 格式有误',ocr:SAMPLE_VIN.slice(0,4)+'O'+SAMPLE_VIN.slice(5),ai:SAMPLE_VIN.slice(0,-1),context:COMMON,voidConflict:false}
+};
+const FILE_NAMES = {home:'演示影像_登记证首页.svg',registry:'演示影像_登记栏第5至6页.svg'};
+const CASE_IMAGES = /* CASE_IMAGE_DATA */ {"home":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNTMwIj48cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjUzMCIgZmlsbD0iI2Y0ZjNlZSIvPjxnIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmaWxsPSIjMjAzNDQ5Ij48dGV4dCB4PSI1NCIgeT0iNjUiIGZvbnQtc2l6ZT0iMzQiPuacuuWKqOi9pueZu+iusOivgeS5piDCtyDpppbpobU8L3RleHQ+PHRleHQgeD0iNTQiIHk9IjExMCIgZm9udC1zaXplPSIyNCI+5ryU56S65b2x5YOPPC90ZXh0PjxyZWN0IHg9IjM1IiB5PSIxNzEiIHdpZHRoPSI4MzAiIGhlaWdodD0iNTUiIHJ4PSI0IiBmaWxsPSIjZTRlYmYwIi8+PHRleHQgeD0iNTQiIHk9IjIwNSIgZm9udC1zaXplPSIyNCI+55m76K6w6K+B5Lmm57yW5Y+344CAREVNTy0wMDg8L3RleHQ+PHJlY3QgeD0iMzUiIHk9IjIzNiIgd2lkdGg9IjgzMCIgaGVpZ2h0PSI1NSIgcng9IjQiIGZpbGw9IiNlNGViZjAiLz48dGV4dCB4PSI1NCIgeT0iMjcwIiBmb250LXNpemU9IjI0Ij7ovabovobor4bliKvku6Plj7fjgIBMU0dVTDgzTDZIQTAwMDEzODwvdGV4dD48cmVjdCB4PSIzNSIgeT0iMzAxIiB3aWR0aD0iODMwIiBoZWlnaHQ9IjU1IiByeD0iNCIgZmlsbD0iI2U0ZWJmMCIvPjx0ZXh0IHg9IjU0IiB5PSIzMzUiIGZvbnQtc2l6ZT0iMjQiPui9pui+huWei+WPt+OAgOa8lOekuui9puWeizwvdGV4dD48cmVjdCB4PSIzNSIgeT0iMzY2IiB3aWR0aD0iODMwIiBoZWlnaHQ9IjU1IiByeD0iNCIgZmlsbD0iI2U0ZWJmMCIvPjx0ZXh0IHg9IjU0IiB5PSI0MDAiIGZvbnQtc2l6ZT0iMjQiPummluasoeeZu+iusCAyMDE4LTAxLTEy44CA5Ye65Y6C5pel5pyfIDIwMTctMDYtMDE8L3RleHQ+PC9nPjwvc3ZnPg==","registry":"data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5MDAiIGhlaWdodD0iNTMwIj48cmVjdCB3aWR0aD0iOTAwIiBoZWlnaHQ9IjUzMCIgZmlsbD0iI2Y0ZjNlZSIvPjxnIGZvbnQtZmFtaWx5PSJzYW5zLXNlcmlmIiBmaWxsPSIjMjAzNDQ5Ij48dGV4dCB4PSI1NCIgeT0iNjUiIGZvbnQtc2l6ZT0iMzQiPuacuuWKqOi9pueZu+iusOivgeS5piDCtyDnmbvorrDmoI88L3RleHQ+PHRleHQgeD0iNTQiIHk9IjExMCIgZm9udC1zaXplPSIyNCI+5ryU56S65b2x5YOPPC90ZXh0PjxyZWN0IHg9IjM1IiB5PSIxNzEiIHdpZHRoPSI4MzAiIGhlaWdodD0iNTUiIHJ4PSI0IiBmaWxsPSIjZTRlYmYwIi8+PHRleHQgeD0iNTQiIHk9IjIwNSIgZm9udC1zaXplPSIyNCI+56ysIDUg6aG156ysIDExIOihjOOAgOaKteaKvOeZu+iusCAyMDIzLTA2LTE2PC90ZXh0PjxyZWN0IHg9IjM1IiB5PSIyMzYiIHdpZHRoPSI4MzAiIGhlaWdodD0iNTUiIHJ4PSI0IiBmaWxsPSIjZTRlYmYwIi8+PHRleHQgeD0iNTQiIHk9IjI3MCIgZm9udC1zaXplPSIyNCI+56ysIDUg6aG1562+5rOo44CA56ysIDgg6IezIDEyIOihjOS9nOW6nzwvdGV4dD48cmVjdCB4PSIzNSIgeT0iMzAxIiB3aWR0aD0iODMwIiBoZWlnaHQ9IjU1IiByeD0iNCIgZmlsbD0iI2U0ZWJmMCIvPjx0ZXh0IHg9IjU0IiB5PSIzMzUiIGZvbnQtc2l6ZT0iMjQiPuesrCA2IOmhteesrCAxOSDooYzjgIDmirXmirznmbvorrAgMjAyMy0wNi0xNjwvdGV4dD48cmVjdCB4PSIzNSIgeT0iMzY2IiB3aWR0aD0iODMwIiBoZWlnaHQ9IjU1IiByeD0iNCIgZmlsbD0iI2U0ZWJmMCIvPjx0ZXh0IHg9IjU0IiB5PSI0MDAiIGZvbnQtc2l6ZT0iMjQiPuesrCA2IOmhteesrCAyMSDooYzjgIDop6PpmaTmirXmirwgMjAyNi0wMi0xMjwvdGV4dD48L2c+PC9zdmc+"};
+const EVIDENCE_CROPS = {home:[35,233,830,57],registry:[35,170,830,125]};
+const RECORDS = [
+  {type:'抵押登记',date:'2020-04-30',page:'第 5 页第 4 行',void:false},
+  {type:'解除抵押',date:'2023-05-28',page:'第 5 页第 6 行',void:false},
+  {type:'抵押登记',date:'2023-06-16',page:'第 5 页第 11 行',void:true},
+  {type:'抵押登记',date:'2023-06-16',page:'第 6 页第 19 行',void:false},
+  {type:'解除抵押',date:'2026-02-12',page:'第 6 页第 21 行',void:false}
+];
+const state = {scene:'review',stage:1,home:[],registry:[],analysis:null,selected:'',confirmed:null,busy:false,error:''};
+
+const app = document.querySelector('#app');
+const esc = value => String(value ?? '').replace(/[&<>"']/g,ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const current = () => SCENES[state.scene];
+const pill = (status,text=STATUS_NAMES[status]) => `<span class="pill ${status}">${text}</span>`;
+const hasBoth = () => state.home.length > 0 && state.registry.length > 0;
+const sign = (label,cls,action,disabled=false) => `<button class="${cls}" data-action="${action}"${disabled?' disabled':''}>${label}</button>`;
+
+function makeSample(kind) {
+  return CASE_IMAGES[kind];
+}
+
+function uploadCard(kind,title,hint) {
+  const list = state[kind];
+  return `<article class="card upload"><div class="title-row"><div><h2>${title}</h2><p class="muted">${hint}</p></div><span class="pill">${list.length ? `已上传 ${list.length} 张` : '待上传'}</span></div>
+    <button class="drop" data-action="pick-${kind}" data-drop="${kind}" ${state.busy?'disabled':''}><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M12 16V4m-4 4 4-4 4 4M5 15v4a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-4"/></svg>${list.length ? (kind==='home'?'更换首页':'添加登记栏影像') : `上传${title}`}<span>点击选择或拖入 JPG、PNG、WebP</span></button>
+    <div class="file-list">${list.map((item,i)=>`<div class="file"><img src="${item.url}" alt=""><div class="filename">${esc(item.name)}</div>${sign('预览','link small',`preview-${kind}-${i}`)}<button class="icon" data-action="remove-${kind}-${i}" aria-label="移除${esc(item.name)}">×</button></div>`).join('')}</div></article>`;
+}
+
+function uploadView() {
+  return `<div class="heading"><h1>上传登记证影像</h1></div>
+    <div class="demo-line"><strong>演示场景</strong><select id="scene" aria-label="演示场景">${Object.entries(SCENES).map(([key,scene])=>`<option value="${key}" ${state.scene===key?'selected':''}>${scene.name}</option>`).join('')}</select>${sign('载入演示影像','small','load-demo',state.busy)}</div>
+    <div class="grid">${uploadCard('home','登记证首页','上传 1 张')}${uploadCard('registry','登记栏','可上传多张')}</div>
+    <p class="error" role="status" ${state.error?'':'hidden'}>${esc(state.error)}</p>
+    <div class="footer end">${sign(state.busy?'识别中…':'开始识别','primary','recognize',!hasBoth()||state.busy)}</div>`;
+}
+
+function analyze(ocrRaw,aiRaw,context) {
+  const ocr = validateVin(ocrRaw,context);
+  const ai = validateVin(aiRaw,context);
+  const eligible = [ocr,ai].filter(result => result.status !== 'reject');
+  const differences = diffPositions(ocr.vin,ai.vin);
+  const voidConflict = current().voidConflict;
+  const corrected = eligible.length && differences.length ? searchCorrection(ocr.vin,ai.vin,context) : null;
+  if (corrected && !eligible.some(item=>item.vin===corrected)) eligible.push(validateVin(corrected,context));
+  const score = candidate => Number(candidate.checksum.match) - 2 * candidate.structural.length;
+  const recommended = eligible.slice().sort((a,b) => score(b)-score(a))[0] || null;
+  const status = !eligible.length ? 'reject' : differences.length || voidConflict || recommended.status==='review' ? 'review' : 'pass';
+  const explanation = !eligible.length ? '两路识别结果都存在 VIN 格式错误，请重新识别。' : [
+    differences.length ? `OCR 和 AI 对 VIN 第 ${differences.map(i=>i+1).join('、')} 位的识别有出入` : '两路识别出的 VIN 一致',
+    voidConflict ? '请核对登记栏第 5 页的作废签注' : '',
+    recommended.structural.length ? recommended.structural[0] : '',
+    !recommended.checksum.match ? 'VIN 校验位与计算结果不一致，请核对原图' : ''
+  ].filter(Boolean).join('。')+'。';
+  state.analysis={ocrRaw,aiRaw,context,ocr,ai,recommended,differences,status,explanation,voidConflict,corrected};
+  state.selected=recommended?.vin || '';
+  state.confirmed=null;
+}
+
+function hero(title) {
+  return `<div class="heading"><h1>${title}</h1></div>`;
+}
+
+function statusBanner(withAction=false) {
+  const a=state.analysis;
+  return `<div class="status ${a.status}">${pill(a.status)}<span class="explain">${esc(a.explanation)}</span>${withAction && a.status==='review' ? sign('去复核','primary small','open-review') : ''}</div>`;
+}
+
+function displayVin(vin,differences) {
+  return vin ? [...vin].map((ch,i)=>differences.includes(i) ? `<mark>${esc(ch)}</mark>` : esc(ch)).join('') : '—';
+}
+
+function engineCard(kind,title) {
+  const a=state.analysis, data=a[kind];
+  const rows=RECORDS.map(record=>{
+    const marked=record.void && (kind==='ai' || !a.voidConflict);
+    return `<div class="record ${marked?'void':''}"><span>${record.type}　<span class="mono">${record.date}</span>${marked?'　已作废':''}</span><span class="src">${record.page}</span></div>`;
+  }).join('');
+  const hint=data.hard.length ? data.hard.join('。')+'。' : !data.checksum.match ? 'VIN 校验位与计算结果不一致，请核对原图。' : data.structural.length ? data.structural[0]+'。' : 'VIN 校验通过。';
+  return `<article class="card engine ${kind}"><div class="title-row"><h2>${title}</h2>${pill(data.status)}</div><div class="vin-label">车辆识别代号（VIN）</div><div class="vin-value mono">${displayVin(data.vin,a.differences)}</div><div class="engine-info">${esc(hint)}</div><div class="vin-label" style="margin-top:10px">登记栏记录</div><div class="records">${rows}</div></article>`;
+}
+
+function vehicleInfo(context) {
+  const displayDate=(year,demoDate)=>year===Number(demoDate.slice(0,4))?demoDate:year?`${year} 年`:'—';
+  const fields=[['车辆品牌',context.brand],['车辆型号',context.model],['首次登记日期',displayDate(context.registrationYear,'2018-01-12')],['出厂日期',displayDate(context.productionYear,'2017-06-01')]];
+  return `<dl class="vehicle-info" aria-label="车辆信息">${fields.map(([label,value])=>`<div><dt>${label}</dt><dd>${esc(value||'—')}</dd></div>`).join('')}</dl>`;
+}
+
+function engineInputs(a) {
+  return `<details><summary>调整模拟返回，重跑校验</summary><form id="mock-form"><div class="fields"><label>OCR 原始 VIN<input class="text mono" name="ocr" value="${esc(a.ocrRaw)}" maxlength="72"></label><label>AI 原始 VIN<input class="text mono" name="ai" value="${esc(a.aiRaw)}" maxlength="72"></label><label>证照品牌<input class="text" name="brand" value="${esc(a.context.brand)}" maxlength="35"></label><label>证照车型<input class="text" name="model" value="${esc(a.context.model)}" maxlength="35"></label><label>证照产地<input class="text" name="country" value="${esc(a.context.country)}" maxlength="20"></label><label>首次登记年份<input class="text" type="number" name="registrationYear" min="1900" max="2150" value="${a.context.registrationYear||''}"></label><label>出厂年份<input class="text" type="number" name="productionYear" min="1900" max="2150" value="${a.context.productionYear||''}"></label></div><button type="submit" class="small" style="margin-top:8px">应用并重新校验</button></form></details>`;
+}
+
+function resultsView() {
+  const a=state.analysis;
+  return `${hero('OCR 与 AI 识别结果')}${statusBanner(true)}${vehicleInfo(a.context)}
+    <div class="grid">${engineCard('ocr','OCR 识别')}${engineCard('ai','AI 识别')}</div>
+    ${a.status==='reject'?'':ruleDetails(a)}
+    ${engineInputs(a)}<div class="footer">${sign(a.status==='reject'?'返回并重新识别':'返回影像上传',a.status==='reject'?'primary':'','back-upload')}<div class="actions">${a.status==='pass'?sign('查看通过结果','primary','open-review'):''}</div></div>`;
+}
+
+function ruleDetails(a) {
+  const v=a.recommended;
+  return `<details><summary>VIN 校验明细</summary>${rules(v)}</details>`;
+}
+
+function rules(v) {
+  const meta = v.structural.length ? v.structural.join('。')+'。' : `VIN 年份为 ${v.year} 年，与登记信息一致，前缀对应${v.maker.manufacturer}。`;
+  const check = v.checksum.match ? '校验位与计算结果一致。' : `第 9 位识别为 ${v.checksum.given}，计算结果为 ${v.checksum.expected}。`;
+  return `<div class="rules">
+    <div class="rule"><strong>格式</strong><span>VIN 为 17 位，字符符合要求。</span>${pill('pass','通过')}</div>
+    <div class="rule"><strong>车辆信息</strong><span>${esc(meta)}</span>${pill(v.structural.length?'review':'pass',v.structural.length?'待核对':'通过')}</div>
+    <div class="rule"><strong>校验位</strong><span>${esc(check)}</span>${pill(v.checksum.match?'pass':'review',v.checksum.match?'匹配':'待核对')}</div></div>`;
+}
+
+function comparison(a) {
+  const row=(name,vin)=>`<span class="engine-name">${name}</span>${Array.from({length:17},(_,i)=>`<span class="${a.differences.includes(i)?'diff':''}">${esc(vin[i]||'—')}</span>`).join('')}`;
+  return `<div class="compare mono"><span class="idx"></span>${Array.from({length:17},(_,i)=>`<span class="idx">${i+1}</span>`).join('')}${row('OCR',a.ocr.vin)}${row('AI',a.ai.vin)}</div>`;
+}
+
+function reviewView() {
+  const a=state.analysis, v=a.recommended;
+  const title=a.status==='pass'?'校验通过':'识别复核';
+  const home=state.home[0],reg=state.registry[0];
+  const candidateOptions=[['OCR',a.ocr],['AI',a.ai]].filter(([,item])=>item.status!=='reject');
+  if(a.corrected && !candidateOptions.some(([,item])=>item.vin===a.corrected)) candidateOptions.push(['纠错候选',{vin:a.corrected}]);
+  return `${hero(title)}
+    ${state.confirmed ? `<div class="status pass">${pill('pass','已确认')}<strong class="mono">${esc(state.confirmed.vin)}</strong><span class="explain">${esc(state.confirmed.detail)}</span></div>` : statusBanner()}
+    <div class="review-grid"><article class="card"><div class="title-row"><h2>影像证据</h2>${sign('查看原图','link small','preview-home-0')}</div>
+      <div class="evidence-title">${home.demo?'首页 VIN':'登记证首页'}</div><img class="evidence ${home.demo?'':'full'}" id="vin-evidence" src="${home.url}" alt="首页 VIN 影像证据">
+      <div class="title-row" style="margin:8px 0 0"><span class="evidence-title">${reg.demo?'第 5 页作废签注':'登记栏影像'}</span>${sign('查看登记栏','link small','preview-registry-0')}</div><img class="evidence" id="registry-evidence" src="${reg.url}" alt="登记栏影像证据"></article>
+      <article class="card"><div class="title-row"><h2>VIN 逐位比对</h2><span class="muted">${a.differences.length?`差异 ${a.differences.length} 位`:'两路一致'}</span></div>${comparison(a)}
+      <div class="segments">${SEGMENTS.map(([label,start,end])=>`<span>${label} <b class="mono">${esc(v.vin.slice(start,end))}</b></span>`).join('')}</div>${rules(v)}
+      ${a.corrected ? `<div class="suggest"><strong>建议核对的 VIN</strong>　<span class="mono">${esc(a.corrected)}</span></div>` : ''}</article></div>
+    <article class="card review-card"><div class="title-row" style="margin-bottom:3px"><h2>确认审核结果</h2>${a.voidConflict?pill('review','登记栏有作废签注'):''}</div>
+      <div class="review-form" role="group" aria-label="选择采用的 VIN">${candidateOptions.map(([name,item],i)=>`<label><input type="radio" name="adopt-vin" value="${esc(item.vin)}" ${state.selected===item.vin && (i===0 || candidateOptions[0][1].vin!==item.vin)?'checked':''} ${state.confirmed?'disabled':''}>${name} <span class="mono">${esc(item.vin)}</span></label>`).join('')}
+      ${a.voidConflict?`<label><input type="checkbox" id="void-confirm" ${state.confirmed?'checked disabled':''}>已核对第 5 页签注，排除作废抵押</label>`:''}</div></article>
+    <div class="footer">${sign('返回识别结果','','back-results')}<div class="actions">${state.confirmed ? sign('开始新一轮','primary','reset') : `${a.status==='review'?sign('退回重识别','','back-upload'):''}${sign('确认并保存','primary','confirm',a.voidConflict)}`}</div></div>`;
+}
+
+function paint(resetScroll=true) {
+  const steps=['上传影像','双路识别','校验与复核'];
+  app.innerHTML=`<nav class="nav" aria-label="审核进度">${steps.map((label,i)=>`${i?'<span class="nav-sep" aria-hidden="true"></span>':''}<button class="step ${state.stage===i+1?'active':''}" data-action="step-${i+1}" ${state.stage===i+1?'aria-current="step" disabled':''} ${i===1&&!state.analysis || i===2&&(!state.analysis || state.analysis.status==='reject') ?'disabled':''}><b>${i+1}</b>${label}</button>`).join('')}</nav>${state.stage===1?uploadView():state.stage===2?resultsView():reviewView()}`;
+  if (resetScroll) window.scrollTo(0,0);
+  if (state.stage===3) {
+    if (state.home[0].demo) cropEvidence('vin-evidence',EVIDENCE_CROPS.home);
+    if (state.registry[0].demo) cropEvidence('registry-evidence',EVIDENCE_CROPS.registry);
+  }
+}
+
+function cropEvidence(id,box) {
+  const target=document.getElementById(id),image=new Image();
+  image.onload=()=>{
+    if (!target.isConnected) return;
+    const canvas=document.createElement('canvas');canvas.width=box[2];canvas.height=box[3];
+    canvas.getContext('2d').drawImage(image,...box,0,0,box[2],box[3]);
+    target.src=canvas.toDataURL('image/png');
+  };
+  image.src=target.src;
+}
+
+function navigate(stage) { state.stage=stage; paint(); }
+
+function invalidate() { state.analysis=null; state.selected='';state.confirmed=null; }
+
+function loadSamples() {
+  for(const kind of ['home','registry']) state[kind]=[{name:FILE_NAMES[kind],url:makeSample(kind),demo:true}];
+  state.error='';invalidate();paint(false);
+}
+
+function readFile(file) {
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>{
+      const image=new Image();
+      image.onload=()=>resolve({name:file.name,url:reader.result,demo:false});
+      image.onerror=()=>reject(new Error(`无法读取影像 ${file.name}`));
+      image.src=reader.result;
+    };
+    reader.onerror=()=>reject(new Error(`无法读取影像 ${file.name}`));
+    reader.readAsDataURL(file);
+  });
+}
+
+async function receiveFiles(kind,files) {
+  if (!files.length || state.busy) return;
+  state.error='';state.busy=true;paint(false);
+  try {
+    const chosen=kind==='home'?[files[0]]:[...files];
+    if (chosen.some(file=>!['image/png','image/jpeg','image/webp'].includes(file.type))) throw new Error('请选择 JPG、PNG 或 WebP 图片。');
+    if (chosen.some(file=>file.size>20*1024*1024)) throw new Error('单张图片请控制在 20 MB 以内。');
+    const entries=await Promise.all(chosen.map(readFile));
+    for(const item of entries) if(item.name===FILE_NAMES[kind] && item.url===makeSample(kind)) item.demo=true;
+    state[kind]=kind==='home'?entries:[...state.registry,...entries];
+    invalidate();
+  } catch (error) { state.error=error.message; }
+  finally {state.busy=false;paint(false);}
+}
+
+async function recognize() {
+  if(!hasBoth() || state.busy) return;
+  state.busy=true;paint(false);
+  await new Promise(resolve=>setTimeout(resolve,620));
+  const scene=current();analyze(scene.ocr,scene.ai,{...scene.context});
+  state.busy=false;navigate(2);
+}
+
+function saveReview() {
+  const a=state.analysis;
+  if (!state.selected || (a.voidConflict && !document.querySelector('#void-confirm')?.checked)) return;
+  const accepted=state.selected===a.corrected || [a.ocr,a.ai].some(item=>item.vin===state.selected && item.status!=='reject');
+  if(!accepted) return;
+  const detail=a.voidConflict?'已排除第 5 页的作废抵押，保留第 6 页的同日记录。':'VIN 已核对。';
+  state.confirmed={vin:state.selected,detail};paint(false);
+}
+
+app.addEventListener('click',event=>{
+  const action=event.target.closest('button')?.dataset.action;
+  if(!action) return;
+  if(action==='load-demo') loadSamples();
+  if(action==='recognize') recognize();
+  if(action==='back-upload'||action==='step-1') navigate(1);
+  if((action==='back-results'||action==='step-2')&&state.analysis) navigate(2);
+  if((action==='open-review'||action==='step-3')&&state.analysis?.status!=='reject'&&state.analysis) navigate(3);
+  if(action==='reset'){state.home=[];state.registry=[];state.error='';invalidate();navigate(1);}
+  if(action==='confirm') saveReview();
+  if(action.startsWith('pick-')) document.querySelector(`#${action.slice(5)}-file`).click();
+  if(action.startsWith('remove-')&&!state.busy){const [,kind,index]=action.split('-');state[kind].splice(Number(index),1);invalidate();paint(false);}
+  if(action.startsWith('preview-')) {
+    const [,kind,index]=action.split('-'),item=state[kind][Number(index)];
+    document.querySelector('#preview-title').textContent=item.name;document.querySelector('#preview-image').src=item.url;document.querySelector('#preview').showModal();
+  }
+});
+
+app.addEventListener('change',event=>{
+  if(event.target.id==='scene') {
+    state.scene=event.target.value;
+    invalidate();paint(false);
+  }
+  if(event.target.name==='adopt-vin')state.selected=event.target.value;
+  if(event.target.id==='void-confirm')app.querySelector('[data-action="confirm"]').disabled=!event.target.checked;
+});
+
+app.addEventListener('submit',event=>{
+  if(event.target.id!=='mock-form')return;
+  event.preventDefault();const data=new FormData(event.target);
+  analyze(data.get('ocr'),data.get('ai'),{brand:data.get('brand').trim(),model:data.get('model').trim(),country:data.get('country').trim(),registrationYear:Number(data.get('registrationYear'))||null,productionYear:Number(data.get('productionYear'))||null});
+  paint(false);
+});
+
+for(const kind of ['home','registry'])document.querySelector(`#${kind}-file`).addEventListener('change',event=>{const files=[...event.target.files];event.target.value='';receiveFiles(kind,files);});
+document.querySelector('#close-preview').addEventListener('click',()=>document.querySelector('#preview').close());
+app.addEventListener('dragover',event=>{const target=event.target.closest('[data-drop]');if(target){event.preventDefault();target.classList.add('hover');}});
+app.addEventListener('dragleave',event=>event.target.closest('[data-drop]')?.classList.remove('hover'));
+app.addEventListener('drop',event=>{const target=event.target.closest('[data-drop]');if(target){event.preventDefault();target.classList.remove('hover');receiveFiles(target.dataset.drop,[...event.dataTransfer.files]);}});
+paint();
+</script>
+</body>
+</html>
